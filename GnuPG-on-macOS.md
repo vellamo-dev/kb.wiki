@@ -1,4 +1,4 @@
-# GnuPG on macOS
+## Introduction
 
 Instructions for installing GnuPG, creating a signing key, configuring Git and GitHub, and backing the key up.
 
@@ -212,7 +212,7 @@ git log --show-signature -1
 
 A successful result contains `Good signature`. After the commit is pushed, GitHub should mark it verified. If Git reports `gpg failed to sign the data`, see section 10.
 
-## 8. Back up the key
+## Back up the key
 
 A lost secret key cannot be recreated from the public key or from GitHub. Make two copies: an encrypted digital copy, and a paper copy that can be reconstructed with `paperkey`.
 
@@ -257,7 +257,7 @@ gpg --edit-key FINGERPRINT
 
 At the prompt, enter `trust`, select `5` (ultimate), confirm, and enter `quit`.
 
-## 9. Useful operations
+## Useful operations
 
 Renew a key before it expires. Set the new lifetime, then export the public key again and upload that updated key to GitHub.
 
@@ -281,7 +281,7 @@ Verify another person's signed commit after importing that person's public key:
 git log --show-signature -1
 ```
 
-## 10. Troubleshooting
+## Troubleshooting
 
 **`gpg: signing failed: No pinentry` or a hang with no dialog.** Confirm `pinentry-program` in `~/.gnupg/gpg-agent.conf` points at `$(brew --prefix)/bin/pinentry-mac`, then run `gpgconf --kill gpg-agent` and retry. GUI clients also require `export GPG_TTY="$(tty)"` in the shell that starts them, or a restart after `~/.zshrc` was changed.
 
@@ -293,7 +293,7 @@ git log --show-signature -1
 
 **An old passphrase dialog or a duplicated pinentry line.** `>>` appends. Keep a single `pinentry-program` line, then reload the agent with `gpgconf --kill gpg-agent`.
 
-## 11. Practices worth keeping
+## Practices worth retaining
 
 - Use a passphrase and a one- or two-year expiry. Extend the key rather than creating a new one for each expiry.
 - Keep the revocation certificate offline and separate from the day-to-day machine.
